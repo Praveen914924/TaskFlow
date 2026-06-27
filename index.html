@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="todo-panel" aria-labelledby="appTitle">
+            <header class="app-header">
+                <div>
+                    <h1 id="appTitle">TaskFlow</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">Dark</button>
+                    <div class="date-card">
+                        <span id="currentDay">Today</span>
+                        <strong id="currentDate">--</strong>
+                    </div>
+                </div>
+            </header>
+
+            <form class="task-form" id="taskForm">
+                <label class="sr-only" for="taskInput">Task name</label>
+                <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" maxlength="80">
+                <label class="sr-only" for="taskDate">Task date</label>
+                <input type="date" id="taskDate">
+                <label class="sr-only" for="taskPriority">Priority</label>
+                <select id="taskPriority" aria-label="Task priority">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                </select>
+                <button type="submit" id="addBtn">Add Task</button>
+            </form>
+            <p class="form-message" id="formMessage" role="status"></p>
+
+            <div class="search-wrap">
+                <label class="sr-only" for="searchInput">Search tasks</label>
+                <input type="search" id="searchInput" placeholder="Search tasks..." autocomplete="off">
+            </div>
+
+            <div class="stats-grid" aria-label="Task summary">
+                <article>
+                    <span id="totalTasks">0</span>
+                    <p>Total</p>
+                </article>
+                <article>
+                    <span id="activeTasks">0</span>
+                    <p>Active</p>
+                </article>
+                <article>
+                    <span id="completedTasks">0</span>
+                    <p>Done</p>
+                </article>
+            </div>
+
+            <div class="toolbar">
+                <div class="filters" aria-label="Task filters">
+                    <button class="filter-btn active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="today">Today</button>
+                    <button class="filter-btn" type="button" data-filter="tomorrow">Tomorrow</button>
+                    <button class="filter-btn" type="button" data-filter="upcoming">Upcoming</button>
+                    <button class="filter-btn" type="button" data-filter="active">Active</button>
+                    <button class="filter-btn" type="button" data-filter="completed">Done</button>
+                </div>
+                <button class="clear-btn" id="clearCompleted" type="button">Clear Done</button>
+            </div>
+
+            <ul class="task-list" id="taskList" aria-label="Tasks"></ul>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon" aria-hidden="true">OK</div>
+                <h2>No tasks here</h2>
+                <p>Add a task or switch filters to see your list.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
